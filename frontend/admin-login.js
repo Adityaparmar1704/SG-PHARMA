@@ -1,5 +1,4 @@
-const API_URL = "http://localhost:5000/api/auth/login";
-
+const API_URL = `${API_BASE_URL}/auth/login`;
 document.getElementById("adminLoginForm").addEventListener("submit", async function(event) {
     event.preventDefault();
 

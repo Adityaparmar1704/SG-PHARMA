@@ -8,8 +8,7 @@ if (!adminToken) {
 
 let monthlySalesChart = null;
 
-const API_URL = "http://localhost:5000/api/admin/orders";
-
+const API_URL = `${API_BASE_URL}/admin/orders`;
 let allAdminOrders = [];
 
 
@@ -246,7 +245,7 @@ async function loadAdminOrders() {
         try {
 
             const productResponse = await fetch(
-                "http://localhost:5000/api/products"
+                `${API_BASE_URL}/products`
             );
 
             const productData = await productResponse.json();
@@ -411,7 +410,7 @@ async function updateOrderStatus(orderId, status) {
     try {
 
         const response = await fetch(
-            `http://localhost:5000/api/admin/orders/${orderId}/status`,
+            `${API_BASE_URL}/admin/orders/${orderId}/status`,
             {
                 method: "PATCH",
 

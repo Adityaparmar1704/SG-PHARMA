@@ -1,6 +1,5 @@
 
-const API_URL = "http://localhost:5000/api/products";
-
+const API_URL = `${API_BASE_URL}/products`;
 const adminToken = sessionStorage.getItem("adminToken");
 
 if (!adminToken) {

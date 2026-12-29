@@ -1,6 +1,5 @@
 
-const API_URL = "http://localhost:5000/api/orders";
-
+const API_URL = `${API_BASE_URL}/orders`;
 
 // Get Cart Data
 function getCartData() {
