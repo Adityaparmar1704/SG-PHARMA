@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | SG PHARMA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="admin-header">
+
+    <div class="brand">
+        <div class="brand-icon">SG</div>
+        <div class="brand-name">
+            <h2>SG PHARMA</h2>
+            <span>ADMIN PANEL</span>
+        </div>
+    </div>
+
+    <div class="admin-header-actions">
+
+        <a href="index.html" class="back-to-store">
+            View Store →
+        </a>
+
+        <button id="logoutBtn" class="logout-btn">
+            Logout
+        </button>
+
+    </div>
+
+</header>
+
+<main class="admin-container">
+
+    <div class="admin-heading">
+        <div>
+            <span class="section-tag">ADMINISTRATION</span>
+            <h1>Dashboard</h1>
+            <p>Manage your store and customer orders.</p>
+        </div>
+    </div>
+
+    <section class="admin-stats">
+
+        <div class="admin-stat-card">
+            <span>Total Orders</span>
+            <h2 id="totalOrders">0</h2>
+        </div>
+
+        <div class="admin-stat-card">
+            <span>Pending Orders</span>
+            <h2 id="pendingOrders">0</h2>
+        </div>
+
+        <div class="admin-stat-card">
+            <span>Total Sales</span>
+            <h2 id="totalSales">₹0</h2>
+        </div>
+
+        <div class="admin-stat-card">
+            <span>Total Products</span>
+            <h2 id="totalProducts">0</h2>
+        </div>
+
+    </section>
+
+    <section class="sales-report">
+
+        <div class="sales-report-heading">
+            <div>
+                <span class="section-tag">BUSINESS OVERVIEW</span>
+                <h2>Sales Report</h2>
+                <p>Track your store's sales performance.</p>
+            </div>
+        </div>
+
+        <div class="sales-report-cards">
+
+            <div class="sales-report-card">
+                <span>Today's Sales</span>
+                <h3 id="todaySales">₹0.00</h3>
+            </div>
+
+            <div class="sales-report-card">
+                <span>This Month's Sales</span>
+                <h3 id="monthlySales">₹0.00</h3>
+            </div>
+
+            <div class="sales-report-card">
+                <span>Today's Orders</span>
+                <h3 id="todayOrders">0</h3>
+            </div>
+
+            <div class="sales-report-card">
+                <span>This Month's Orders</span>
+                <h3 id="monthlyOrders">0</h3>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="sales-analytics">
+
+        <div class="sales-analytics-heading">
+            <div>
+                <span class="section-tag">SALES PERFORMANCE</span>
+                <h2>Monthly Sales Analytics</h2>
+                <p>Track your monthly revenue throughout the year.</p>
+            </div>
+
+            <select id="salesYear"></select>
+        </div>
+
+        <div class="sales-chart-container">
+            <canvas id="monthlySalesChart"></canvas>
+        </div>
+
+    </section>
+
+    <section class="admin-orders">
+
+        <div class="admin-orders-heading">
+            <div>
+                <h2>Recent Orders</h2>
+                <p>View and manage customer orders.</p>
+            </div>
+
+            <div class="order-filters">
+
+                <input
+                        type="text"
+                        id="searchOrder"
+                        placeholder="Search by order ID or customer name..."
+                >
+
+                <select id="filterOrderStatus">
+                    <option value="All">All Orders</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Processing">Processing</option>
+                    <option value="Shipped">Shipped</option>
+                    <option value="Delivered">Delivered</option>
+                    <option value="Cancelled">Cancelled</option>
+                </select>
+
+                <input
+                        type="date"
+                        id="filterOrderDate"
+                >
+
+            </div>
+        </div>
+
+        <div id="ordersContainer">
+            <p>Loading orders...</p>
+        </div>
+
+    </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="admin.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,9 @@
+
+.idea/
+*.iml
+
+backend/node_modules/
+backend/.env
+backend/npm-debug.log
+
+.DS_Store

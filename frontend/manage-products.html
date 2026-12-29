@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Products | SG PHARMA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+<header class="admin-header">
+
+    <div class="brand">
+        <div class="brand-icon">SG</div>
+
+        <div class="brand-name">
+            <h2>SG PHARMA</h2>
+            <span>PRODUCT MANAGEMENT</span>
+        </div>
+    </div>
+
+    <div class="admin-header-actions">
+
+        <a href="admin.html" class="back-to-store">
+            Back to Dashboard →
+        </a>
+
+        <button id="logoutBtn" class="logout-btn">
+            Logout
+        </button>
+
+    </div>
+
+</header>
+
+
+<main class="admin-container">
+
+    <div class="admin-heading">
+        <div>
+            <span class="section-tag">INVENTORY MANAGEMENT</span>
+            <h1>Manage Products</h1>
+            <p>Add, edit and manage your veterinary products.</p>
+        </div>
+    </div>
+
+
+    <section class="admin-orders">
+        <div class="admin-orders-heading">
+            <h2>Add New Product</h2>
+            <p>Enter the details of your veterinary product.</p>
+        </div>
+
+        <form id="productForm">
+
+            <div class="form-group">
+                <label>Product Name</label>
+                <input type="text" id="productName"
+                       placeholder="Enter product name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Category</label>
+                <select id="productCategory" required>
+                    <option value="">Select Category</option>
+                    <option value="1">Cow</option>
+                    <option value="2">Buffalo</option>
+                    <option value="3">Dogs</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Description</label>
+                <textarea id="productDescription"
+                          placeholder="Enter product description"
+                          required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Price (₹)</label>
+                <input type="number" id="productPrice"
+                       placeholder="Enter price" min="0.01"
+                       step="0.01" required>
+            </div>
+
+            <div class="form-group">
+                <label>Stock Quantity</label>
+                <input type="number" id="productStock"
+                       placeholder="Enter stock quantity"
+                       min="0" step="1" required>
+            </div>
+
+            <div class="form-group">
+                <label>Product Image URL</label>
+                <input type="text" id="productImage"
+                       placeholder="Enter image URL">
+            </div>
+
+            <button type="submit" class="checkout-btn">
+                Add Product
+            </button>
+
+        </form>
+    </section>
+    <section class="admin-orders" style="margin-top: 30px;">
+
+        <div class="admin-orders-heading">
+            <h2>All Products</h2>
+            <p>View and manage your existing products.</p>
+        </div>
+
+        <div id="manageProductsContainer">
+            <p>Loading products...</p>
+        </div>
+
+    </section>
+
+</main>
+<script src="manage-products.js"></script>
+</body>
+</html>
+
+

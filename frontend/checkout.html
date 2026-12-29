@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | SG PHARMA</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="checkout-header">
+    <a href="index.html" class="brand">
+        <div class="brand-icon">SG</div>
+        <div class="brand-name">
+            <h2>SG PHARMA</h2>
+            <span>VETERINARY CARE</span>
+        </div>
+    </a>
+
+    <a href="index.html" class="back-to-store">
+        ← Continue Shopping
+    </a>
+</header>
+
+<main class="checkout-container">
+
+    <div class="checkout-heading">
+        <span class="section-tag">SECURE CHECKOUT</span>
+        <h1>Complete Your Order</h1>
+        <p>Just a few details before we deliver your products.</p>
+    </div>
+
+    <div class="checkout-layout">
+
+        <section class="customer-details">
+
+            <h2>Delivery Information</h2>
+            <p>Enter your details for a smooth delivery.</p>
+
+            <form id="checkoutForm">
+
+                <div class="form-group">
+                    <label for="customerName">Full Name</label>
+                    <input type="text" id="customerName"
+                           placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="customerPhone">Mobile Number</label>
+                    <input type="tel" id="customerPhone"
+                           placeholder="Enter 10-digit mobile number"
+                           pattern="[6-9][0-9]{9}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="customerEmail">Email Address</label>
+                    <input type="email" id="customerEmail"
+                           placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="customerAddress">Full Address</label>
+                    <textarea id="customerAddress"
+                              placeholder="House number, street, area..."
+                              required></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="customerCity">City</label>
+                        <input type="text" id="customerCity"
+                               placeholder="City" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customerPincode">PIN Code</label>
+                        <input type="text" id="customerPincode"
+                               placeholder="6-digit PIN code"
+                               pattern="[0-9]{6}" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="paymentMethod">Payment Method</label>
+                    <select id="paymentMethod" required>
+                        <option value="COD">Cash on Delivery</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="checkout-btn">
+                    Place Order
+                </button>
+            </form>
+
+        </section>
+
+        <aside class="order-summary">
+            <h2>Order Summary</h2>
+
+            <div id="checkoutItems" class="checkout-items">
+                <p>Your selected products will appear here.</p>
+            </div>
+
+            <div class="checkout-total-row">
+                <span>Total Amount</span>
+                <strong id="checkoutTotal">₹0.00</strong>
+            </div>
+        </aside>
+
+    </div>
+
+</main>
+
+<script src="checkout.js"></script>
+</body>
+</html>
