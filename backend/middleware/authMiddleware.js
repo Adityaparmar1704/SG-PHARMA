@@ -19,6 +19,13 @@ function verifyAdmin(req, res, next) {
             process.env.JWT_SECRET
         );
 
+        if (decoded.role !== "admin") {
+            return res.status(403).json({
+                success: false,
+                message: "Admin access only"
+            });
+        }
+
         req.admin = decoded;
 
         next();

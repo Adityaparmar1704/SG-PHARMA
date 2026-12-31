@@ -1,13 +1,24 @@
 
 const express = require("express");
 const router = express.Router();
+const rateLimit = require("express-rate-limit");
 
 const db = require("../config/db");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 
+const loginLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 5,
+    standardHeaders: "draft-8",
+    legacyHeaders: false,
+    message: {
+        success: false,
+        message: "Too many login attempts. Please try again after 15 minutes."
+    }
+});
 // Admin Login
-router.post("/login", async (req, res) => {
+router.post("/login", loginLimiter, async (req, res) => {
     try {
         const { username, password } = req.body;
 
@@ -51,7 +62,8 @@ router.post("/login", async (req, res) => {
         const token = jwt.sign(
             {
                 id: admin.id,
-                username: admin.username
+                username: admin.username,
+                role: "admin"
             },
             process.env.JWT_SECRET,
             { expiresIn: "1d" }

@@ -16,7 +16,7 @@ const app = express();
 // CORS Configuration
 const allowedOrigins = process.env.FRONTEND_URL
     ? process.env.FRONTEND_URL.split(",").map(url => url.trim())
-    : true;
+    : [];
 
 app.use(cors({
     origin: allowedOrigins
@@ -37,25 +37,7 @@ app.get("/", (req, res) => {
 });
 
 // Database Test Route
-app.get("/test-db", async (req, res) => {
-    try {
-        const [result] = await db.query("SELECT 1 AS connected");
 
-        res.json({
-            success: true,
-            message: "SG Pharma Database Connected Successfully!",
-            database: result
-        });
-
-    } catch (error) {
-        console.error(error);
-
-        res.status(500).json({
-            success: false,
-            message: "Database Connection Failed"
-        });
-    }
-});
 
 // Server
 const PORT = process.env.PORT || 5000;
